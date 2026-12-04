@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hitbox 控制台 · 多平台按键配置</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<div class="console-page">
+<header class="topbar"><div class="brand"><span class="brand-symbol">H</span><b>Hitbox 硬件控制台</b><span class="brand-sub">MULTI-PLATFORM KEY MAPPER</span></div><div class="connection"><span id="status" class="status">离线编辑</span><button class="primary" id="connect">连接并读取设备</button></div></header>
+<main>
+<section class="workspace">
+<div class="board-card">
+  <div class="panel-heading"><b><i></i>01 / 选择实体按钮</b><div id="notice" class="notice" role="status" aria-live="polite" hidden></div><button id="capture" class="quiet" disabled>定位实体按键</button></div>
+  <div class="board-wrap"><svg id="board" viewBox="0 0 880 560" role="group" aria-label="实体按钮布局，点击按钮修改"></svg></div>
+  <div class="board-footer"><span><i class="legend-circle selected"></i>当前选中</span><span><i class="legend-circle changed"></i>尚未写入</span><span id="board-caption" class="board-caption">Nintendo 按键名称</span></div>
+  <div id="system-hint" class="system-hint"></div>
+  <div class="telemetry-strip"><div><small>连接模式</small><strong id="mode-value">未读取</strong></div><div><small>方向输出</small><strong id="direction-value">—</strong></div><div><small>草稿状态</small><strong id="draft-value">离线预览</strong></div></div>
+</div>
+<aside class="editor-card">
+  <nav class="console-tabs" aria-label="主要功能"><button data-workspace="mapping" aria-pressed="true">按键配置</button><button data-workspace="settings" aria-pressed="false">设备设置</button><button data-workspace="files" aria-pressed="false">方案与备份</button><button data-workspace="docs" aria-pressed="false">使用资料</button></nav>
+  <nav class="section-tabs" id="settings-tabs" aria-label="设备设置分类" hidden><button data-panel="startup" aria-pressed="true">连接与启动</button><button data-panel="direction" aria-pressed="false">方向与 SOCD</button><button data-panel="lighting" aria-pressed="false">灯光与屏幕</button><button data-panel="turbo" aria-pressed="false">Turbo 连发</button></nav>
+  <nav class="section-tabs" id="docs-tabs" aria-label="使用资料分类" hidden><button data-panel="manual" aria-pressed="true">使用说明书</button><button data-panel="capability" aria-pressed="false">设备能力</button></nav>
+  <div class="editor-scroll">
+  <div class="panel-body" id="panel-mapping">
+<div class="selection-header"><p class="mini-label">02 / 为选中位置分配功能</p><h2 id="selected-name"></h2><div class="assignment"><span id="selected-key"></span><div><b id="selected-description"></b><small>当前草稿中的映射</small></div></div></div>
+    <div class="mapping-profile"><label for="controller-profile">对照手柄</label><select id="controller-profile"><option value="auto">跟随连接模式</option><optgroup label="Nintendo"><option value="switch2">Switch 2 Pro</option><option value="switch">Switch Pro</option></optgroup><optgroup label="Xbox"><option value="xbox">Xbox Series / XInput</option></optgroup><optgroup label="PlayStation"><option value="ps5">PS5 · DualSense</option><option value="ps4">PS4 · DUALSHOCK 4</option><option value="ps3">PS3 · DUALSHOCK 3</option></optgroup><option value="generic">通用功能编号</option></select></div>
+    <p id="mapping-output" class="panel-note"></p>
+    <div class="mapping-view-tabs" role="group" aria-label="选择按键的方式"><button type="button" data-mapping-view="controller" aria-pressed="true">手柄图选键</button><button type="button" data-mapping-view="list" aria-pressed="false">按键列表选键</button></div>
+    <section id="mapping-controller"><div class="section-label"><h3 id="controller-title">手柄按键对照</h3><span>点击图中按键分配</span></div><svg id="controller" viewBox="0 0 440 295" role="group" aria-label="手柄按键对照"></svg><div class="reference-legend"><span><i class="legend-circle selected"></i>当前映射</span><span>虚线：未提供映射 · 悬停查看名称</span></div><p id="controller-note" class="panel-note"></p><div id="controller-extras" class="native-extras"></div></section>
+    <section id="mapping-list" hidden>
+    <div class="section-label"><h3>面键与肩键</h3><span>点击即修改草稿</span></div><div id="action-grid" class="action-grid"></div>
+    <div class="section-label group-heading"><h3>方向键</h3><span>输出类型见左侧状态</span></div><div id="direction-grid" class="action-grid"></div>
+    <div class="section-label group-heading"><h3>系统键与摇杆按下</h3></div><div id="system-grid" class="action-grid system-grid"></div>
+    <details class="details"><summary>其他功能与按键信息</summary><label class="more-label" for="more-actions">全部支持的映射</label><select id="more-actions"></select><p id="pin-detail"></p><p>TURBO 是设备连发功能，不属于标准手柄按键。</p></details>
+    </section>
+    <p class="source-note"><a href="https://gp2040-ce.info/usage/" target="_blank" rel="noopener">跨平台按键对照 ↗</a></p>
+  </div>
+  <div class="panel-body" id="panel-capability" hidden><details class="controller-credits"><summary>手柄图素材与许可</summary><p>Switch Pro、Xbox Series、PS4、PS5：<a href="https://github.com/AL2009man/Gamepad-Asset-Pack" target="_blank" rel="noreferrer">AL2009man / Gamepad-Asset-Pack</a>（MIT）。</p><p>PS3：<a href="https://github.com/frolovlife/gamepadviewer-skins/blob/main/sony/dualshock3/black-preview.svg" target="_blank" rel="noreferrer">frolovlife / gamepadviewer-skins</a>（MPL 2.0）。Switch 2 Pro 为本工具根据<a href="https://www.nintendo.com/jp/hardware/switch2/accessories/controller.html" target="_blank" rel="noreferrer">任天堂官方图示</a>绘制的二维示意图。</p><p>素材包包含基于官方素材的内容，作者提示不宜直接用于商业游戏；品牌标识归各权利人所有。</p><details><summary>MIT 许可全文</summary><pre id="controller-license-mit"></pre></details><details><summary>MPL 2.0 许可全文</summary><pre id="controller-license-mpl"></pre></details></details>
+    <div class="section-label"><h3>功能与设备支持范围</h3></div>
+    <p class="panel-note" id="capability-version"></p><div id="capability-state" class="capability-state"></div>
+    <div id="capability-modules" class="capability-modules"></div>
+    <details class="details"><summary>硬件与版本范围</summary><ul id="capability-limits"></ul></details>
+    <div id="capability-sources" class="source-note"></div>
+  </div>
+  <article class="panel-body manual-text" id="panel-manual" hidden>
+    <div class="section-label"><h2>Haute42 · HautePad S series 使用说明</h2></div>
+    <p class="manual-note">以下为设备说明书的文字版。A / B / X / Y 等均沿用说明书的出厂 XInput 标注；本控制台的按键图会随所选对照手柄切换名称。改键后的启动位置请看“连接与启动”。</p>
+    <section><h3>设备示意与标识</h3><p>顶部为 USB 接口；左侧标有 POWER LED、USB，右侧为 EXT PORT 扩展接口。面板包含 TURBO、M1（PIN27）、M2（PIN26）、LS、RS、E1、E2、HOME、BACK、START、方向按钮，以及 X / Y / A / B / LB / RB / LT / RT；左下区域为 OLED Screen 显示屏。</p></section>
+    <section><h3>01 兼容平台</h3>
+      <ul><li><b>B</b> — XInput 模式（Windows / Steam）</li><li><b>A</b> — SWITCH 模式</li><li><b>X</b> — PS3 / DInput 模式（Android / Raspberry Pi）</li><li><b>Y</b> — PS4 模式（兼容 PS5 上的 PS4 版本游戏）</li><li><b>RT</b> — KEYBOARD 模式</li></ul>
+      <h4>输入模式</h4><p>按住产品对应的按键（见上列），插入 USB 线，即可切换模式。</p><p>备注：产品默认为 XInput 模式。切换模式后，自动保存当前模式。如果游戏不识别以上输入模式或键值异常，可以进入网页设置进行修改，以便正常使用。</p>
+      <h4>PS4 模式</h4><p>默认情况下，PS4 模式存在 8 分钟断连的情况。可以通过上传 PS4 模式所需的设备验证文件避免 8 分钟断连，具体操作方法，请在官网查询。</p>
+    </section>
+    <section><h3>02 按键对照表</h3><p>以下逐键列出说明书中的六列：XINPUT、SWITCH、PS4/PS3、DINPUT、ARCADE、RP2040。“—”表示原表中的横线，“空白”表示原表未填写。</p><dl class="manual-key-map">
+<div><dt>XINPUT：A</dt><dd>SWITCH：B · PS4/PS3：× · DINPUT：2 · ARCADE：K1 · RP2040：PIN6</dd></div>
+<div><dt>XINPUT：B</dt><dd>SWITCH：A · PS4/PS3：○ · DINPUT：3 · ARCADE：K2 · RP2040：PIN7</dd></div>
+<div><dt>XINPUT：X</dt><dd>SWITCH：Y · PS4/PS3：□ · DINPUT：1 · ARCADE：P1 · RP2040：PIN10</dd></div>
+<div><dt>XINPUT：Y</dt><dd>SWITCH：X · PS4/PS3：△ · DINPUT：4 · ARCADE：P2 · RP2040：PIN11</dd></div>
+<div><dt>XINPUT：LB</dt><dd>SWITCH：L · PS4/PS3：L1 · DINPUT：5 · ARCADE：P4 · RP2040：PIN13</dd></div>
+<div><dt>XINPUT：RB</dt><dd>SWITCH：R · PS4/PS3：R1 · DINPUT：6 · ARCADE：P3 · RP2040：PIN12</dd></div>
+<div><dt>XINPUT：LT</dt><dd>SWITCH：ZL · PS4/PS3：L2 · DINPUT：7 · ARCADE：K4 · RP2040：PIN9</dd></div>
+<div><dt>XINPUT：RT</dt><dd>SWITCH：ZR · PS4/PS3：R2 · DINPUT：8 · ARCADE：K3 · RP2040：PIN8</dd></div>
+<div><dt>XINPUT：BACK</dt><dd>SWITCH：− · PS4/PS3：SHARE · DINPUT：9 · ARCADE：COIN · RP2040：PIN16</dd></div>
+<div><dt>XINPUT：START</dt><dd>SWITCH：＋ · PS4/PS3：OPTIONS · DINPUT：10 · ARCADE：START · RP2040：PIN17</dd></div>
+<div><dt>XINPUT：LS</dt><dd>SWITCH：LS · PS4/PS3：L3 · DINPUT：11 · ARCADE：LS · RP2040：PIN18</dd></div>
+<div><dt>XINPUT：RS</dt><dd>SWITCH：RS · PS4/PS3：R3 · DINPUT：12 · ARCADE：RS · RP2040：PIN19</dd></div>
+<div><dt>XINPUT：HOME</dt><dd>SWITCH：HOME · PS4/PS3：PS · DINPUT：13 · ARCADE：Home · RP2040：PIN20</dd></div>
+<div><dt>XINPUT：—</dt><dd>SWITCH：Capture · PS4/PS3：Touchpad · DINPUT：14 · ARCADE：— · RP2040：PIN21</dd></div>
+<div><dt>XINPUT：M1</dt><dd>SWITCH：空白 · PS4/PS3：空白 · DINPUT：空白 · ARCADE：空白 · RP2040：PIN27</dd></div>
+<div><dt>XINPUT：M2</dt><dd>SWITCH：空白 · PS4/PS3：空白 · DINPUT：空白 · ARCADE：空白 · RP2040：PIN26</dd></div>
+    </dl></section>
+    <section><h3>03 其他功能</h3>
+      <h4>方向模式</h4><p>插入 USB 线后，按以下组合键，即可切换方向模式。</p><ul><li><kbd>BACK + START + DOWN</kbd>：D-Pad 方向键</li><li><kbd>BACK + START + LEFT</kbd>：LS 左摇杆</li><li><kbd>BACK + START + RIGHT</kbd>：RS 右摇杆</li></ul><p>备注：大部分游戏选择左摇杆（LS）或 D-Pad。</p>
+      <h4>方向反转</h4><p>插入 USB 线后，按以下组合键，即可方向反转。</p><ul><li><kbd>HOME + START + LEFT</kbd>：X 轴反转</li><li><kbd>HOME + START + RIGHT</kbd>：Y 轴反转</li></ul>
+      <h4>SOCD 模式</h4><p>插入 USB 线后，按以下组合键，即可切换 SOCD 模式。</p><ul><li><kbd>HOME + START + UP</kbd>：上覆盖模式（左 + 右 = 不动，下 + 上 = 上）</li><li><kbd>HOME + START + DOWN</kbd>：中性模式（左 + 右 = 不动，上 + 下 = 不动）</li><li><kbd>HOME + START + LEFT</kbd>：后覆盖模式（左 + 右 = 右，上 + 下 = 下）</li></ul><p class="manual-note">原说明书把 HOME + START + LEFT 同时列为“X 轴反转”和“SOCD 后覆盖”；此处保留原文，请以设备当前热键配置为准。</p>
+      <h4>网页配置</h4><p>产品断电状态下，按住 START 键再插入 USB 线，在 PC 上打开网页浏览器，并输入 <code>192.168.7.1</code>，按回车键进入网页配置界面。</p>
+      <h4>TURBO 连发 · 首次开启</h4><ol><li>进入网页配置界面。</li><li>保持设备通电，在 Configuration 选项中选 Add-ons Configuration，下拉找到 Turbo 菜单，先在右侧选项打开 Enabled，在 TURBO Pin 下方处填入 14，下拉到页面最下方，点 SAVE 保存。重连设备后即可使用 TURBO。</li></ol>
+      <h4>TURBO 连发 · 连发使用</h4><p>按住 TURBO 键，再按下需要设置连发的按键。设置完后，下次只要按下此按键即可自动连发。如要取消 TURBO，重复上一步操作即可，配置好的 Turbo 键断电自动清除。</p><p>备注：可设置 TURBO 键为 A / B / X / Y / LB / RB / LT / RT。</p>
+    </section>
+    <section><h3>04 RGB LED 设置</h3><ul><li><kbd>BACK + START + X</kbd>：下一个动画</li><li><kbd>BACK + START + A</kbd>：上一个动画</li><li><kbd>BACK + START + Y</kbd>：亮度提升</li><li><kbd>BACK + START + B</kbd>：亮度降低</li><li><kbd>BACK + START + RB</kbd>：LED 参数向上</li><li><kbd>BACK + START + RT</kbd>：LED 参数向下</li><li><kbd>BACK + START + LB</kbd>：色彩灯效参数向上</li><li><kbd>BACK + START + LT</kbd>：色彩灯效参数向下</li></ul></section>
+    <section><h3>05 技术支持</h3><p>若需进一步了解此产品更多功能，请前往 <a href="https://www.haute42.com" target="_blank" rel="noopener">www.haute42.com</a> 了解详细信息。</p></section>
+    <p class="source-note"><a href="https://haute42.com/haute-pad-s-series/" target="_blank" rel="noopener">设备官网 ↗</a> · <a href="https://haute42.com/supports/" target="_blank" rel="noopener">官方支持 ↗</a></p>
+  </article>
+  <form id="settings-form" hidden>
+    <div class="settings-toolbar"><button id="settings-read" class="secondary" type="button">重新读取全部设置</button><p id="settings-status" class="panel-note" role="status">进入设置页后读取设备；以下设置不使用离线预设。</p></div>
+    <div class="panel-body" id="panel-startup" hidden><div class="section-label"><h2>连接模式与启动位置</h2></div><fieldset class="settings-fields" disabled><section class="settings-group"><h3>默认连接模式</h3><label>连接模式<select data-setting="GamepadOptions.inputMode"><option value="1">Nintendo Switch</option><option value="0">XInput / Windows / Steam</option><option value="2">PS3 / DInput</option><option value="3">USB 键盘</option><option value="4">PS4</option><option value="13">PS5</option><option value="5">Xbox One</option><option value="14">通用 HID</option></select></label>
+        <p class="field-note">这里只切换模式，不配置 PS / Xbox 认证配件；模式是否可用仍取决于连接的主机和硬件。</p>
+</section></fieldset><label class="startup-mode-label" for="startup-mode">查看启动到哪个模式<select id="startup-mode"><option value="1">Nintendo Switch</option><option value="0">XInput</option><option value="2">PS3</option><option value="4">PS4</option><option value="13">PS5</option><option value="5">Xbox One</option><option value="3">键盘</option><option value="14">通用 HID</option></select></label><section class="startup-card"><div class="startup-icon">⏻</div><div class="startup-main"><p class="mini-label">启动提示 · 随当前草稿同步变化</p><h2 id="startup-title"></h2><p id="startup-detail"></p></div><button type="button" id="show-startup" class="quiet">在图上定位</button></section></div>
+    <div class="panel-body" id="panel-direction" hidden><div class="section-label"><h2>方向与 SOCD</h2></div><fieldset class="settings-fields" disabled><section class="settings-group"><h3>方向输出与冲突处理</h3>        <label>方向键输出<select data-setting="GamepadOptions.dpadMode"><option value="0">十字方向键（D-Pad）</option><option value="1">左摇杆方向</option><option value="2">右摇杆方向</option></select></label>
+        <label>相反方向同时按下（SOCD）<select data-setting="GamepadOptions.socdMode"><option value="1">回中（Neutral）</option><option value="0">上优先</option><option value="2">后输入优先</option><option value="3">先输入优先</option><option value="4">关闭清理</option></select></label>
+        <p class="field-note">方向按钮可以模拟摇杆方向，但不产生连续倾斜量。某些输出模式会限制 SOCD 规则；以固件行为为准。</p>
+      </section></fieldset></div>
+    <div class="panel-body" id="panel-lighting" hidden><div class="section-label"><h2>灯光与屏幕</h2></div><fieldset class="settings-fields" disabled><section class="settings-group" id="settings-led"><h3>RGB 灯光</h3>
+        <label class="range-label">亮度 <output id="brightness-value">—</output><input type="range" data-setting="LedOptions.brightnessMaximum" min="0" max="255" step="1"></label>
+        <p class="field-note">0 为关闭灯光，255 为最大亮度。拖动仅改变草稿，保存后生效。</p>
+        <label class="check-label"><input type="checkbox" data-setting="LedOptions.turnOffWhenSuspended">主机休眠时关闭灯光</label>
+      </section><section class="settings-group" id="settings-display"><h3>屏幕</h3>
+        <label class="check-label"><input type="checkbox" data-setting="DisplayOptions.enabled">启用屏幕</label>
+        <label>显示方向<select data-setting="DisplayOptions.flipDisplay"><option value="0">正常</option><option value="1">翻转</option><option value="2">镜像</option><option value="3">翻转并镜像</option></select></label>
+        <label class="check-label"><input type="checkbox" data-setting="DisplayOptions.invertDisplay">黑白反色</label>
+        <label class="check-label"><input type="checkbox" data-setting="DisplayOptions.turnOffWhenSuspended">主机休眠时关闭屏幕</label>
+        <label>屏保等待时间（分钟，0 为不启用）<input type="number" data-setting="DisplayOptions.displaySaverTimeout" data-scale="60000" min="0" max="1440" step="1" required></label>
+        <p class="field-note">保留当前屏幕按键布局和开机图片。</p>
+      </section></fieldset></div>
+    <div class="panel-body" id="panel-turbo" hidden><div class="section-label"><h2>Turbo 连发</h2></div><fieldset class="settings-fields" disabled><section class="settings-group" id="settings-turbo"><h3>Turbo 连发</h3>
+        <label class="check-label"><input type="checkbox" data-setting="AddonsOptions.TurboInputEnabled">启用连发功能</label>
+        <label>连发速度（每秒 2–30 次）<input type="number" data-setting="AddonsOptions.turboShotCount" min="2" max="30" step="1" required></label>
+        <p class="field-note">开启后，按住实体 TURBO 键，再按要连发的按键进行选择；重复操作可取消该键连发。</p>
+      </section></fieldset></div>
+    <div class="settings-save"><p id="settings-change-count" class="panel-note">尚未读取设置。</p><div><button type="button" id="settings-revert" class="secondary" disabled>撤销全部设置改动</button><button type="button" id="settings-save" class="primary" disabled>备份并保存全部设置改动</button></div></div>
+    <div class="settings-return"><span>保存后，可重启回到手柄模式。</span><button type="button" id="settings-reboot" class="secondary" disabled>返回手柄模式</button></div>
+  </form>
+<div class="panel-body" id="panel-files" hidden><div class="files-card">
+  <h2>按键映射文件</h2><p>将当前按键映射保存为 JSON 文件，或载入已有文件继续编辑。</p>
+  <label class="mapping-name-label" for="mapping-name">方案名称<input id="mapping-name" type="text" maxlength="80" placeholder="未命名方案" autocomplete="off"></label>
+  <div class="file-actions"><button id="export" class="secondary">保存 JSON</button><button id="import" class="secondary">载入 JSON</button></div>
+  <input type="file" id="import-file" accept=".json,.gp2040,application/json" hidden>
+  <p id="mapping-file-status" class="metadata" role="status">尚未载入文件。</p>
+  <p>载入只更新按键草稿。需要应用到设备时，请在“按键配置”中写入。</p>
+  <button id="files-to-mapping" class="secondary" type="button">返回按键配置 →</button>
+  <section class="device-backup-section"><h3>设备备份</h3><p>备份当前设备配置，用于留存和恢复。</p><button id="backup" class="secondary" disabled>备份设备当前状态</button><p id="backup-location" class="metadata"></p></section>
+</div></div>
+  </div>
+  <section id="mapping-dock" class="mapping-dock" aria-label="按键改动与写入">
+    <div class="mapping-review"><details id="changes-detail"><summary>改动明细 <span id="change-count" class="count">0</span></summary><div id="changes"></div></details><div class="small-actions"><button id="undo" class="text-button" disabled>撤销一步</button><button id="reset" class="text-button" disabled>撤销全部</button></div></div>
+    <section class="savebar"><div class="save-actions"><button id="reboot" class="secondary" disabled>返回手柄模式</button><button id="save" class="primary" disabled>备份并写入按键</button></div></section>
+  </section>
+</aside>
+</section>
+<footer><span>LOCAL CONSOLE / 只在本机运行 · 保存前自动备份</span><button id="footer-settings" class="text-button">连接与启动 →</button></footer>
+</main></div>
+<dialog id="save-dialog"><form method="dialog"><div class="dialog-header"><p class="eyebrow">准备写入</p><button class="close" aria-label="关闭">×</button></div><h2>保存这套按键映射</h2><p>先备份设备完整快照，再写入并读回核对。</p><div id="review-list"></div><div id="review-startup" class="review-startup"></div><div class="dialog-actions"><button class="secondary" value="cancel">再看看</button><button type="button" id="confirm-save" class="primary">备份并写入</button></div></form></dialog>
+<script type="module" src="src/app.mjs"></script>
+</body></html>

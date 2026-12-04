@@ -1,0 +1,36 @@
+Controller artwork — sources and distribution notices
+
+Switch Pro, Xbox Series (Robot White), DualSense, DUALSHOCK 4 V2:
+AL2009man / Gamepad-Asset-Pack
+https://github.com/AL2009man/Gamepad-Asset-Pack
+License: MIT. Full notice: source/AL2009man-LICENSE.txt.
+Original upstream SVGs are retained in source/*-original.svg.
+The upstream README notes that some material derives from official manufacturer
+assets and advises against commercial game use. The MIT license does not grant
+trademark or other third-party rights. Manufacturer names identify the controllers.
+
+DUALSHOCK 3:
+frolovlife / gamepadviewer-skins
+https://github.com/frolovlife/gamepadviewer-skins
+https://github.com/frolovlife/gamepadviewer-skins/blob/main/sony/dualshock3/black-preview.svg
+License: Mozilla Public License 2.0. Full notice: source/frolovlife-LICENSE.txt.
+The original SVG remains available in source/ps3-original.svg. The bundled ps3.svg
+removes editor metadata/unused non-rendering elements and is embedded as an SVG
+data URL in frontend/assets/controller-art.json and the offline HTML. This modified SVG source remains
+under MPL 2.0; it is not flattened into a raster image.
+
+Switch 2 Pro:
+Original 2D vector illustration created for this project, not an official asset.
+Reference: https://www.nintendo.com/jp/hardware/switch2/accessories/controller.html
+Reference: https://en-americas-support.nintendo.com/app/answers/detail/a_id/68527
+Shoulder buttons are slightly separated to make the front diagram selectable.
+C is visible but unavailable; GL/GR are rear buttons and are noted below the front
+illustration. This diagram does not claim support for these firmware actions.
+
+Packaging:
+backend/assets.py uses Python's standard library to sanitize and embed
+the editable SVG sources and both full license texts. Selection overlays are
+separate from the artwork; geometry lives in frontend/assets/controller-hotspots.json.
+demo/build.py bundles the static demonstration as demo/index.html.
+Run ./hitbox.sh build on macOS/Linux, or .\hitbox.ps1 build on Windows, after edits.
+No external requests are made to load artwork in the application.

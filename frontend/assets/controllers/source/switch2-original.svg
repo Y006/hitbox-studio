@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
+  <title>Nintendo Switch 2 Pro — front view illustration</title>
+  <desc>Original vector illustration for the controller mapper, based on Nintendo's front and top diagrams. Shoulder buttons are separated slightly for selection.</desc>
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2=".25" y2="1"><stop stop-color="#53585b"/><stop offset=".45" stop-color="#3c4144"/><stop offset="1" stop-color="#292e31"/></linearGradient>
+    <linearGradient id="grip" x1="0" y1="0" x2="1" y2=".6"><stop stop-color="#383e41"/><stop offset=".5" stop-color="#292e31"/><stop offset="1" stop-color="#41474a"/></linearGradient>
+    <linearGradient id="cap" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#555b5e"/><stop offset="1" stop-color="#32373a"/></linearGradient>
+    <linearGradient id="shoulder" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#edf0f1"/><stop offset="1" stop-color="#a4a9ac"/></linearGradient>
+    <radialGradient id="stick"><stop stop-color="#464b4f"/><stop offset=".72" stop-color="#363c3f"/><stop offset=".84" stop-color="#777d80"/><stop offset=".9" stop-color="#33383b"/><stop offset="1" stop-color="#171b1d"/></radialGradient>
+    <style>text{font-family:Arial,Helvetica,sans-serif;text-anchor:middle;dominant-baseline:central}.face{fill:url(#cap);stroke:#171b1d;stroke-width:2}.symbol{fill:#c8cdce;font-size:21px}.rim{fill:none;stroke:#777e81;stroke-width:.8}</style>
+  </defs>
+  <g id="zl"><path d="M103 38Q111 9 151 8Q177 9 184 32L181 42Z" fill="url(#shoulder)" stroke="#70777b"/><text x="146" y="23" font-size="13" fill="#5c6469">ZL</text></g>
+  <g id="zr"><path d="M497 38Q489 9 449 8Q423 9 416 32L419 42Z" fill="url(#shoulder)" stroke="#70777b"/><text x="454" y="23" font-size="13" fill="#5c6469">ZR</text></g>
+  <g id="l"><path d="M82 70Q86 40 119 30Q160 19 199 41L189 57Z" fill="url(#shoulder)" stroke="#70777b"/><text x="135" y="45" font-size="14" fill="#61696c">L</text></g>
+  <g id="r"><path d="M518 70Q514 40 481 30Q440 19 401 41L411 57Z" fill="url(#shoulder)" stroke="#70777b"/><text x="465" y="45" font-size="14" fill="#61696c">R</text></g>
+  <path d="M110 54Q184 34 300 39Q416 34 490 54Q530 69 543 125L576 356Q584 420 549 438Q521 453 501 429L441 327Q435 316 419 316H181Q165 316 159 327L99 429Q79 453 51 438Q16 420 24 356L57 125Q70 69 110 54Z" fill="url(#grip)" stroke="#171d20" stroke-width="2"/>
+  <path d="M110 54Q184 34 300 39Q416 34 490 54Q527 66 533 110Q542 204 482 286Q468 304 443 306H157Q132 304 118 286Q58 204 67 110Q73 66 110 54Z" fill="url(#body)" stroke="#1c2225" stroke-width="1.5"/>
+  <path d="M86 73Q123 40 300 45Q477 40 514 73" fill="none" stroke="#91989c" stroke-opacity=".55" stroke-width="2"/>
+  <path d="M56 176L34 357Q26 414 54 428M544 176L566 357Q574 414 546 428" fill="none" stroke="#6c7275" stroke-opacity=".17" stroke-width="2"/>
+  <g fill="#22282b"><path d="M278 73H287V113H278Q263 113 263 98V88Q263 73 278 73ZM278 78Q268 78 268 88V98Q268 108 278 108H282V78Z"/><path d="M292 73H301Q316 73 316 88V98Q316 113 301 113H292Z"/><circle cx="275" cy="87" r="4" fill="#434a4e"/><circle cx="303" cy="99" r="4" fill="#434a4e"/><path d="M322 82Q332 69 344 74Q356 81 347 94L331 110H351V117H320V111L341 88Q347 78 337 79Q331 80 327 86Z"/></g>
+  <text x="307" y="130" fill="#252c30" font-size="9" letter-spacing="2.2">NINTENDO</text><text x="307" y="142" fill="#252c30" font-size="13" font-weight="bold" letter-spacing="1.5">SWITCH</text>
+  <circle cx="150" cy="151" r="50" fill="#282f32" stroke="#50575a" stroke-width="2"/>
+  <g id="ls"><circle cx="150" cy="151" r="38" fill="url(#stick)" stroke="#171d20" stroke-width="2"/><circle cx="150" cy="151" r="28" class="rim"/><circle cx="150" cy="151" r="30" class="rim"/></g>
+  <circle cx="371" cy="231" r="48" fill="#282f32" stroke="#50575a" stroke-width="2"/>
+  <g id="rs"><circle cx="371" cy="231" r="38" fill="url(#stick)" stroke="#171d20" stroke-width="2"/><circle cx="371" cy="231" r="28" class="rim"/><circle cx="371" cy="231" r="30" class="rim"/></g>
+  <g id="minus"><circle cx="233" cy="109" r="14" class="face"/><path d="M226 109h14" stroke="#161c20" stroke-width="3"/></g>
+  <g id="plus"><circle cx="366" cy="109" r="14" class="face"/><path d="M359 109h14m-7-7v14" stroke="#161c20" stroke-width="3"/></g>
+  <g id="capture"><rect x="254" y="141" width="24" height="24" rx="4" class="face"/><circle cx="266" cy="153" r="8" fill="#3a4144" stroke="#777e81" stroke-width=".8"/></g>
+  <g id="home"><circle cx="332" cy="153" r="15" class="face"/><path d="m322 152 10-9 10 9h-4v9h-12v-9Z" fill="#10171a"/></g>
+  <g id="x"><circle cx="443" cy="113" r="23" class="face"/><text x="443" y="113" class="symbol">X</text></g>
+  <g id="y"><circle cx="399" cy="153" r="23" class="face"/><text x="399" y="153" class="symbol">Y</text></g>
+  <g id="a"><circle cx="487" cy="153" r="23" class="face"/><text x="487" y="153" class="symbol">A</text></g>
+  <g id="b"><circle cx="443" cy="193" r="23" class="face"/><text x="443" y="193" class="symbol">B</text></g>
+  <path d="M206 187h28v29h29v29h-29v29h-28v-29h-29v-29h29Z" fill="#11181c" stroke="#141a1e" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M206 187h28v29h29v29h-29v29h-28v-29h-29v-29h29Z" fill="url(#cap)" stroke="#737a7d" stroke-width="1.3" stroke-linejoin="round"/>
+  <g fill="#b3bbbe"><path d="m220 197-4 6h8Z"/><path d="m220 264-4-6h8Z"/><path d="m187 230 6-4v8Z"/><path d="m253 230-6-4v8Z"/></g>
+  <g id="c"><rect x="288" y="272" width="25" height="25" rx="4" class="face"/><text x="300.5" y="284.5" fill="#10171a" font-size="21" font-weight="bold">C</text></g>
+</svg>

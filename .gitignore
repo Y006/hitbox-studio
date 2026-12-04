@@ -1,0 +1,23 @@
+# Runtime state and private device backups
+/.runtime/
+/backups/
+*.log
+
+# Generated frontend assets and demo output (keep demo/build.py tracked)
+/demo/index.html
+/pics/
+/frontend/assets/controller-art.json
+/frontend/assets/controllers/*.svg
+
+# Python caches (no virtual environment is required)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Operating-system and editor metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/

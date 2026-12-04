@@ -1,0 +1,68 @@
+{
+  "modules": [
+    {
+      "name": "图形按键映射",
+      "integrated": true,
+      "detail": "在“按键配置”中完成实体按钮选择、多品牌手柄图／列表选键、撤销、改动查看和写入；按键名称随 Nintendo、Xbox、PlayStation 对照切换。"
+    },
+    {
+      "name": "连接模式、方向与 SOCD",
+      "integrated": true,
+      "detail": "在“连接与启动”中选择连接模式，在“方向与 SOCD”中调整方向输出类型和相反方向处理规则；保留原有启动快捷键。"
+    },
+    {
+      "name": "RGB 亮度",
+      "integrated": true,
+      "detail": "亮度 0–255、关闭灯光、休眠时熄灯。保留灯珠顺序和当前配色。"
+    },
+    {
+      "name": "屏幕常用设置",
+      "integrated": true,
+      "detail": "开关、翻转、镜像、反色、休眠熄屏、屏保时间；保留现有布局和开机图片。"
+    },
+    {
+      "name": "Turbo 连发",
+      "integrated": true,
+      "detail": "连发开关与速度（2–30 次/秒），保留当前 TURBO 按钮和外设引脚。"
+    },
+    {
+      "name": "备份与方案",
+      "integrated": true,
+      "detail": "修改前保存完整可读配置快照；图形按键方案可以导入导出。"
+    },
+    {
+      "name": "宏与复杂外设",
+      "integrated": false,
+      "detail": "设备接口提供宏、双方向、I²C / SPI、Wii、扩展引脚等设置，此版暂不加入操作界面。"
+    },
+    {
+      "name": "高级灯效、屏幕布局与图片",
+      "integrated": false,
+      "detail": "设备支持按键配色、灯珠布局、屏幕布局和开机图上传；此版先保留当前设置。"
+    },
+    {
+      "name": "完整恢复与认证材料",
+      "integrated": false,
+      "detail": "此版不提供跨配置区恢复、恢复出厂和 PS 认证文件上传。"
+    }
+  ],
+  "limits": [
+    "固件升级仍需要 BOOTSEL / UF2 文件步骤。",
+    "认证、EXT 配件、模拟输入或传感器能力取决于固件和实际硬件；有配置接口不代表已安装外设。",
+    "Switch 模式不等于原生 Switch 2 Pro；C、GL / GR 未确认支持。"
+  ],
+  "sources": [
+    {
+      "title": "Haute42 S 系列官网",
+      "url": "https://haute42.com/haute-pad-s-series/"
+    },
+    {
+      "title": "Haute42 官方支持",
+      "url": "https://haute42.com/supports/"
+    },
+    {
+      "title": "GP2040-CE 配置文档",
+      "url": "https://gp2040-ce.info/web-configurator/"
+    }
+  ]
+}
