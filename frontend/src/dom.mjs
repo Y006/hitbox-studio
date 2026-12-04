@@ -28,10 +28,9 @@ export function download(config, name) {
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
-export
 // Browser zoom changes innerWidth, but not the desktop window's outerWidth.
 // Keep the canvas tied to the window so zooming out scales the whole console.
-function syncWindowLayoutWidth() {
+export function syncWindowLayoutWidth() {
   const width = window.outerWidth;
   if (width > 0 && window.top === window.self) {
     document.documentElement.style.setProperty('--window-layout-width', `${width}px`);

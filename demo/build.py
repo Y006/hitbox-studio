@@ -12,13 +12,19 @@ from backend import FRONTEND
 from backend.assets import build_assets
 
 IMPORT = re.compile(r'^import\s*\{([^}]+)\}\s*from\s*[\'\"]([^\'\"]+)[\'\"];?\s*$', re.M)
-EXPORT = re.compile(r'^export\s+(?:(?:async\s+)?function|const|let|class)\s+(\w+)', re.M)
+IDENTIFIER = r'[A-Za-z_$][\w$]*'
+# JavaScript allows $ in names and comments between export and its declaration.
+TRIVIA = r'(?:\s|//[^\n]*(?:\n|$)|/\*[\s\S]*?\*/)'
+EXPORT = re.compile(
+    rf'^export{TRIVIA}+(?:(?:async\s+)?function|const|let|class)\s+({IDENTIFIER})', re.M)
+NAMED_IMPORT = re.compile(rf'({IDENTIFIER})(?:\s+as\s+({IDENTIFIER}))?')
 
 
 def bundle_modules(entry):
     modules = []
     visited = set()
     visiting = set()
+    exports_by_module = {}
 
     def collect(filename):
         filename = filename.resolve()
@@ -29,14 +35,25 @@ def bundle_modules(entry):
             raise ValueError(f'Circular module dependency: {key}')
         visiting.add(key)
         source = filename.read_text(encoding='utf-8')
+        exports = EXPORT.findall(source)
+        exports_by_module[key] = set(exports)
         dependencies = []
         for match in IMPORT.finditer(source):
             dependency = (filename.parent / match.group(2)).resolve()
             collect(dependency)
-            names = re.sub(r'\b(\w+)\s+as\s+(\w+)\b', r'\1: \2', match.group(1))
             dependency_key = dependency.relative_to(FRONTEND).as_posix()
-            dependencies.append(f'const {{{names}}} = __modules[{json.dumps(dependency_key)}];')
-        exports = EXPORT.findall(source)
+            bindings = []
+            for item in match.group(1).split(','):
+                if not item.strip():
+                    continue
+                binding = NAMED_IMPORT.fullmatch(item.strip())
+                if not binding:
+                    raise ValueError(f'Unsupported import in {key}: {item.strip()}')
+                imported, alias = binding.groups()
+                if imported not in exports_by_module[dependency_key]:
+                    raise ValueError(f'{key} imports {imported}, but {dependency_key} does not export it')
+                bindings.append(f'{imported}: {alias}' if alias else imported)
+            dependencies.append(f'const {{{", ".join(bindings)}}} = __modules[{json.dumps(dependency_key)}];')
         source = IMPORT.sub('', source)
         source = re.sub(r'^export\s+', '', source, flags=re.M)
         modules.append(f'// {key}\n__modules[{json.dumps(key)}] = (() => {{\n'
